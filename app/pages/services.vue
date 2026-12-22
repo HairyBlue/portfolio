@@ -18,44 +18,24 @@
         <div class="manga-panel-border">
           <article class="manga-panel-inner" :class="{ 'is-right': service.align === 'right' }">
             <div class="manga-head">
-              <template v-if="service.align === 'left'">
-                <div class="manga-head-copy">
-                  <span class="service-eyebrow-box">{{ service.eyebrow }}</span>
-                  <h2 class="hb-card-title">{{ service.title }}</h2>
-                </div>
-                <img
-                  :src="service.botImage"
-                  :alt="service.botAlt"
-                  width="54"
-                  height="54"
-                  class="pixel-bot-img"
-                >
-              </template>
-              <template v-else>
-                <img
-                  :src="service.botImage"
-                  :alt="service.botAlt"
-                  width="54"
-                  height="54"
-                  class="pixel-bot-img"
-                >
-                <div class="manga-head-copy">
-                  <span class="service-eyebrow-box">{{ service.eyebrow }}</span>
-                  <h2 class="hb-card-title">{{ service.title }}</h2>
-                </div>
-              </template>
+              <div class="manga-head-copy">
+                <span class="service-eyebrow-box">{{ service.eyebrow }}</span>
+                <h2 class="hb-card-title">{{ service.title }}</h2>
+              </div>
+              <img
+                :src="service.botImage"
+                :alt="service.botAlt"
+                width="54"
+                height="54"
+                class="pixel-bot-img"
+              >
             </div>
 
             <p class="hb-muted service-desc">{{ service.description }}</p>
 
             <ul class="service-list">
               <li v-for="item in service.bullets" :key="item">
-                <template v-if="service.align === 'left'">
-                  + {{ item }}
-                </template>
-                <template v-else>
-                  {{ item }} +
-                </template>
+                {{ item }}
               </li>
             </ul>
 
@@ -250,10 +230,6 @@ const services: {
   gap: 14px;
 }
 
-.manga-panel-inner.is-right {
-  text-align: right;
-}
-
 .manga-head {
   display: flex;
   align-items: flex-start;
@@ -267,10 +243,6 @@ const services: {
   display: flex;
   flex-direction: column;
   gap: 8px;
-}
-
-.manga-panel-inner.is-right .manga-head-copy {
-  align-items: flex-end;
 }
 
 .service-eyebrow-box {
@@ -302,6 +274,10 @@ const services: {
   color: var(--hb-primary);
 }
 
+.service-list li::before {
+  content: '+ ';
+}
+
 .manga-foot {
   border-top: 2px solid var(--hb-outline);
   padding-top: 12px;
@@ -312,20 +288,19 @@ const services: {
   gap: 10px;
 }
 
-.manga-panel-inner.is-right .manga-foot {
-  flex-direction: row-reverse;
-}
-
 .service-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
 }
 
 .service-tag {
   background-color: var(--hb-pill-blush);
   border: 1.5px solid var(--hb-outline);
-  padding: 2px 8px;
+  padding: 6px 10px;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 700;
@@ -339,7 +314,10 @@ const services: {
 .service-chat-link {
   background: transparent;
   border: none;
-  padding: 0;
+  padding: 6px 0;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
   font-size: 11px;
   color: var(--hb-primary);
   text-decoration: underline;
@@ -347,11 +325,7 @@ const services: {
 }
 
 .services-speech-cluster {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  margin: 2px auto;
+  display: none;
 }
 
 .speech-bubble {
@@ -456,13 +430,56 @@ const services: {
     padding: 40px 24px 24px 52px;
   }
 
+  .manga-panel-inner.is-right {
+    text-align: right;
+  }
+
+  .manga-panel-inner.is-right .manga-head {
+    flex-direction: row-reverse;
+  }
+
+  .manga-panel-inner.is-right .manga-head-copy {
+    align-items: flex-end;
+  }
+
+  .manga-panel-inner.is-right .service-list li::before {
+    content: none;
+  }
+
+  .manga-panel-inner.is-right .service-list li::after {
+    content: ' +';
+  }
+
+  .manga-panel-inner.is-right .manga-foot {
+    flex-direction: row-reverse;
+  }
+
+  .service-tags {
+    gap: 6px;
+  }
+
+  .service-tag {
+    padding: 2px 8px;
+    min-height: auto;
+  }
+
+  .service-chat-link {
+    padding: 0;
+    min-height: auto;
+  }
+
   .services-speech-cluster {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     position: absolute;
     top: 50%;
     left: 47%;
     transform: translate(-50%, -50%);
     margin: 0;
     z-index: 10;
+    pointer-events: none;
   }
 }
 </style>

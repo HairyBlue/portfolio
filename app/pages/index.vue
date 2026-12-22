@@ -559,11 +559,7 @@ useHead({
 }
 
 .proof-speech-cluster {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  margin: 4px auto 0;
+  display: none;
 }
 
 .speech-bubble {
@@ -635,12 +631,17 @@ useHead({
   }
 
   .proof-speech-cluster {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     position: absolute;
     top: 50%;
     left: 47%;
     transform: translate(-50%, -50%);
     margin: 0;
     z-index: 10;
+    pointer-events: none;
   }
 }
 </style>

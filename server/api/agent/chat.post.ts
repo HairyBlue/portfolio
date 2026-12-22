@@ -108,7 +108,13 @@ export default defineEventHandler(async (event) => {
 
   try {
     // Layer 1: Jev front-door guardrail (default enabled; falls back to Layer 2 + 3 if disabled/unreachable)
-    const jev = await runJevGate(config, lastUser.content, requestedBot, abortController.signal)
+    const jev = await runJevGate(
+      config,
+      lastUser.content,
+      requestedBot,
+      abortController.signal,
+      filteredTurns.slice(0, -1)
+    )
     // Layer 2: Deterministic server-side pre-LLM guardrail (ALWAYS active)
     const serverGuard = jev.allowed ? checkServerGuardrail(lastUser.content) : { allowed: true }
     const routedBot: BotId =
