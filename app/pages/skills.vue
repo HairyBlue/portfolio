@@ -1,24 +1,12 @@
 <template>
-  <div class="skills-page">
-    <SkillsSection :is-home="false" />
+  <div class="hb-container" style="padding-top: 48px; text-align: center;">
+    <p class="hb-eyebrow">REDIRECTING TO TECHNICAL CLASSIFIEDS...</p>
+    <NuxtLink to="/story#classifieds" class="hb-btn hb-btn-sand hb-btn-sm">
+      GO TO SKILLS &gt;
+    </NuxtLink>
   </div>
 </template>
 
 <script setup lang="ts">
-import SkillsSection from '~/components/SkillsSection.vue'
-
-useSeoMeta({
-  title: 'Tech Stack & Tools - Nicki Marty Pecision',
-  description: 'Comprehensive tech stack, frameworks, programming languages, databases, and DevOps tools used by Nicki Marty Pecision.',
-  ogTitle: 'Tech Stack & Tools - Nicki Marty Pecision',
-  ogDescription: 'Comprehensive tech stack, frameworks, programming languages, databases, and DevOps tools used by Nicki Marty Pecision.',
-  ogUrl: 'https://hairyblue.pages.dev/skills',
-  twitterCard: 'summary_large_image'
-})
-
-useHead({
-  link: [
-    { rel: 'canonical', href: 'https://hairyblue.pages.dev/skills' }
-  ]
-})
+await navigateTo('/story#classifieds', { replace: true })
 </script>

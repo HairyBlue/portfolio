@@ -20,6 +20,8 @@ This directory preserves the comprehensive career ledger of **Nicki Marty Pecisi
 2. **International Freelance & Startups:** Building high-throughput data pipelines for Odds Pulse (USA) and optimizing Nuxt applications for Webugo (Germany).
 3. **Institutional Software Development:** Interning at Cor Jesu College ICT Office, engineering campus-wide tracking platforms and Apache routing infrastructure.
 
+4. **Manager Endorsement:** Verbatim LinkedIn recommendation from **Jeremy N.**, Chief Engineer at KBR, Inc. (Former Senior Developer & Direct Manager, Odds Pulse).
+
 ---
 
-*Part of the Hairyblue Portfolio Documentation System. Corresponds to `/experience` in the broadsheet application.*
+*Part of the Hairyblue Portfolio Documentation System. Corresponds to `/story#experience` in the broadsheet application (legacy `/experience` redirects here).*

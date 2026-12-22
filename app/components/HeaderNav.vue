@@ -1,172 +1,185 @@
 <template>
-  <header class="masthead-container">
-    <div class="masthead-inner portfolio-container">
-      
-      <!-- Top Section: Ears and Title -->
-      <div class="masthead-top">
-        <!-- Left Ear -->
-        <div class="masthead-ear left-ear">
-          <div class="ear-text">EST. 2026</div>
-          <div class="ear-text">VOL. I · NO. 1</div>
-        </div>
+  <header class="hb-header">
+    <div class="hb-container hb-header-inner">
+      <NuxtLink to="/" class="hb-brand">
+        HAIRYBLUE
+      </NuxtLink>
 
-        <!-- Center Title -->
-        <div class="masthead-center">
-          <h1 class="masthead-title">The Hairyblue Chronicle</h1>
-          <p class="masthead-motto">“Code is the language of freedom in the digital realm”</p>
-        </div>
-
-        <!-- Right Ear -->
-        <div class="masthead-ear right-ear">
-          <div class="ear-text">SPECIAL EDITION</div>
-          <div class="ear-text">PRICE: 1 COFFEE</div>
-        </div>
-      </div>
-
-      <!-- Dateline Bar -->
-      <div class="masthead-dateline">
-        MINDANAO, PHILIPPINES · SPECIAL DISPATCH · FREE CIRCULATION · GLOBAL EDITION
-      </div>
-
-      <!-- Index Nav -->
-      <nav class="masthead-nav font-mono">
-        <NuxtLink 
-          v-for="item in navItems" 
-          :key="item.id" 
-          :to="item.href"
-          :class="['nav-item', { active: route.path === item.href }]"
+      <nav aria-label="Primary navigation" class="hb-nav-desktop">
+        <NuxtLink
+          v-for="item in navItems"
+          :key="item.to"
+          :to="item.to"
+          class="hb-nav-link"
+          :class="{ 'is-active': isActive(item.match) }"
         >
-          [ {{ item.label }} ]
+          {{ item.label }}
         </NuxtLink>
-        <a :href="personalDetails.socials.github" target="_blank" rel="noopener noreferrer" class="nav-item">
-          [ TELEGRAPH / GITHUB ]
-        </a>
-        <a :href="personalDetails.socials.linkedin" target="_blank" rel="noopener noreferrer" class="nav-item">
-          [ WIRE / LINKEDIN ]
-        </a>
       </nav>
 
+      <button
+        type="button"
+        class="hb-menu-btn"
+        :aria-expanded="menuOpen"
+        aria-controls="mobile-menu-panel"
+        @click="menuOpen = !menuOpen"
+      >
+        <span aria-hidden="true">[ {{ menuOpen ? 'X' : '≡' }} ]</span>
+        <span>MENU</span>
+      </button>
     </div>
+
+    <nav
+      v-if="menuOpen"
+      id="mobile-menu-panel"
+      aria-label="Mobile navigation"
+      class="hb-nav-mobile"
+    >
+      <NuxtLink
+        v-for="item in navItems"
+        :key="item.to"
+        :to="item.to"
+        class="hb-nav-mobile-link"
+        :class="{ 'is-active': isActive(item.match) }"
+        @click="menuOpen = false"
+      >
+        {{ item.label }}
+      </NuxtLink>
+    </nav>
   </header>
 </template>
 
 <script setup lang="ts">
+import { ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { personalDetails } from '~/data/portfolioData'
 
 const route = useRoute()
+const menuOpen = ref(false)
 
 const navItems = [
-  { id: 'home', label: 'FRONT PAGE', href: '/' },
-  { id: 'projects', label: 'FEATURED CASE STUDIES', href: '/projects' },
-  { id: 'experience', label: 'CHRONICLE', href: '/experience' },
-  { id: 'skills', label: 'CLASSIFIEDS', href: '/skills' },
-  { id: 'story', label: 'ORIGIN STORY', href: '/story' }
+  { label: 'SERVICES', to: '/services', match: '/services' },
+  { label: 'PROJECTS', to: '/projects', match: '/projects' },
+  { label: 'EXPERIENCE', to: '/story#experience', match: '/experience' },
+  { label: 'STORY', to: '/story', match: '/story' }
 ]
+
+function isActive(match: string) {
+  if (match === '/experience') {
+    return route.path === '/story' && route.hash === '#experience'
+  }
+  if (match === '/story') {
+    return (route.path === '/story' && route.hash !== '#experience') || route.path.startsWith('/story/')
+  }
+  return route.path === match
+}
+
+watch(() => route.fullPath, () => {
+  menuOpen.value = false
+})
 </script>
 
 <style scoped>
-.masthead-container {
-  width: 100%;
-  background: var(--bg-page);
-  padding: 1.5rem 0 1rem;
-  z-index: 100;
+.hb-header {
+  border-bottom: 3px solid var(--hb-outline);
+  background-color: var(--hb-surface);
+  position: sticky;
+  top: 0;
+  z-index: 30;
 }
 
-.masthead-inner {
+.hb-header-inner {
   display: flex;
-  flex-direction: column;
   align-items: center;
-}
-
-.masthead-top {
-  display: flex;
-  width: 100%;
   justify-content: space-between;
+  gap: var(--gutter-md);
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.hb-brand {
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--hb-primary);
+  background-color: var(--hb-pill-sand);
+  border: 2px solid var(--hb-outline);
+  padding: 4px 10px;
+  box-shadow: var(--shadow-pixel-sm);
+}
+
+.hb-nav-desktop {
+  display: none;
   align-items: center;
-  margin-bottom: 1rem;
+  gap: var(--gutter-md);
 }
 
-.masthead-ear {
-  border: 1px solid var(--border-strong);
-  padding: 0.5rem;
-  text-align: center;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+@media (min-width: 768px) {
+  .hb-nav-desktop {
+    display: flex;
+  }
+}
+
+.hb-nav-link {
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  min-width: 120px;
+  padding: 6px 10px;
+  border: 2px solid transparent;
+  transition: background-color var(--ease-state), border-color var(--ease-state);
 }
 
-.ear-text {
-  line-height: 1.4;
-  font-weight: 700;
+.hb-nav-link:hover,
+.hb-nav-link.is-active {
+  border-color: var(--hb-outline);
+  background-color: var(--hb-pill-sand);
+  box-shadow: var(--shadow-pixel-sm);
 }
 
-.masthead-center {
-  text-align: center;
-  flex: 1;
-  padding: 0 1rem;
+.hb-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--hb-pill-sand);
+  color: var(--hb-primary);
+  border: 2px solid var(--hb-outline);
+  padding: 6px 12px;
+  box-shadow: var(--shadow-pixel-sm);
+  font-family: var(--font-pixel);
+  font-size: 13px;
 }
 
-.masthead-title {
-  font-family: var(--font-masthead);
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
-  font-weight: normal;
-  line-height: 1;
-  margin-bottom: 0.25rem;
-  color: var(--text-main);
-}
-
-.masthead-motto {
-  font-family: var(--font-body);
-  font-style: italic;
-  font-size: 1rem;
-  color: var(--text-muted);
-}
-
-.masthead-dateline {
-  width: 100%;
-  text-align: center;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  padding: 0.5rem 0;
-  border-top: 3px double var(--border-strong);
-  margin-bottom: 0.5rem;
-  letter-spacing: 0.05em;
-}
-
-.masthead-nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 3px double var(--border-strong);
-  width: 100%;
-}
-
-.nav-item {
-  color: var(--text-main);
-  text-decoration: none;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  transition: color 0.2s ease;
-}
-
-.nav-item:hover, .nav-item.active {
-  color: var(--accent-ink);
-}
-
-@media (max-width: 768px) {
-  .masthead-ear {
+@media (min-width: 768px) {
+  .hb-menu-btn {
     display: none;
   }
-  .masthead-title {
-    font-size: 3rem;
+}
+
+.hb-nav-mobile {
+  border-top: 2px solid var(--hb-outline);
+  background-color: var(--hb-card);
+  padding: var(--gutter-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter-sm);
+}
+
+@media (min-width: 768px) {
+  .hb-nav-mobile {
+    display: none;
   }
+}
+
+.hb-nav-mobile-link {
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  padding: 10px 14px;
+  border: 2px solid var(--hb-outline);
+  background-color: var(--hb-surface);
+  box-shadow: var(--shadow-pixel-sm);
+}
+
+.hb-nav-mobile-link.is-active {
+  background-color: var(--hb-pill-sand);
 }
 </style>

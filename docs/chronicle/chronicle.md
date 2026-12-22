@@ -109,8 +109,8 @@ The **Career Chronicle** records the professional engineering path of Nicki Mart
 > *I'm comfortable sending him to any point in our stack and having great results, and while adept at back end work, has surprised me with very clean UI designs and upgrades. I am particularly amazed at how well he is able to work with others, showing a great maturity in his choices of balancing team dynamics and the mission versus technology and code rewrites. He threads the needle of advocating for good technologies and keeping small changes small when appropriate."*
 > 
 > **— Jeremy N.**  
-> *Software Solutionist · Senior Developer & Direct Manager, Odds Pulse*
+> *Chief Engineer at KBR, Inc. · Former Senior Developer & Direct Manager, Odds Pulse*
 
 ---
 
-*Part of the Hairyblue Portfolio Documentation System. Corresponds to `/experience` in the broadsheet application.*
+*Part of the Hairyblue Portfolio Documentation System. Corresponds to `/story#experience` in the broadsheet application (legacy `/experience` redirects here).*

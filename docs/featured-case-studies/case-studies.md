@@ -10,17 +10,19 @@
 The **Featured Case Studies** section showcases flagship engineering initiatives spanning municipal public web infrastructure, open-source TypeScript primitives, spatial computing in augmented reality, and institutional analytics dashboards. Each project reflects disciplined architecture: solving real problems with resilient data flow, minimal overhead, and rigorous engineering practices.
 
 ```
-┌──────────────────────────────────────────────────────────────────────────────────┐
-│                           FEATURED CASE STUDIES INDEX                            │
-├────┬─────────────────────────────┬────────┬──────────────────────────┬───────────┤
-│ ID │ Project Title               │ Year   │ Category                 │ Badge     │
-├────┼─────────────────────────────┼────────┼──────────────────────────┼───────────┤
-│ 01 │ ACON — AGENT CONTROL PLANE      │ 2026   │ Developer Tooling          │ [AC]      │
-│ 02 │ e-Bulletin Portal               │ 2026   │ Web Platform / GovTech   │ [EB]      │
-│ 03 │ Camote Utils                    │ 2025   │ Open Source / NPM        │ [CU]      │
-│ 04 │ Mobile AR In Human Anatomy      │ 2025   │ AR / Spatial Computing   │ [AR]      │
-│ 05 │ Activity Tracker                │ 2024   │ Institutional Analytics  │ [AT]      │
-└────┴─────────────────────────────────┴────────┴──────────────────────────┴───────────┘
+┌──────────────────────────────────────────────────────────────────────────────────────┐
+│                             FEATURED CASE STUDIES INDEX                              │
+├────┬─────────────────────────────┬────────┬──────────────────┬───────────────────────┤
+│ ID │ Project Title               │ Year   │ Category         │ Live Grid Status      │
+├────┼─────────────────────────────┼────────┼──────────────────┼───────────────────────┤
+│ 01 │ ACON — Agent Control Plane  │ 2026   │ Orchestration    │ Row 1 · Left [AC]     │
+│ 02 │ AORG — Template Collection  │ 2026   │ Templates        │ Row 1 · Right [AO]    │
+│ 03 │ E-Bulletin Portal           │ 2026   │ Civic Portal     │ Row 2 · Left [EB]     │
+│ 04 │ Davao del Sur Website       │ 2026   │ Civic Web        │ Row 2 · Right [DS]    │
+│ 05 │ Camote Utils                │ 2025   │ TypeScript       │ Row 3 · Left [CU]     │
+│ 06 │ Activity Tracker            │ 2024   │ Institutional    │ Row 3 · Right [AT]    │
+│ AR │ Mobile AR in Human Anatomy  │ 2025   │ AR / Mobile      │ Archived (off grid)   │
+└────┴─────────────────────────────┴────────┴──────────────────┴───────────────────────┘
 ```
 
 ---
@@ -55,7 +57,33 @@ Architected a production-grade multi-agent control plane that coordinates specia
 
 ---
 
-## 2. e-Bulletin Portal
+## 2. AORG — Template Collection
+
+> **"Reusable Workflow & Project Templates"**  
+> *Row 1 · Right Panel (`AORG_TEMPLATES.DIR` · `[ACTIVE]`)*
+
+- **ID:** `aorg`
+- **Year:** 2026
+- **Category:** Templates
+- **Repository:** [https://github.com/HairyBlue](https://github.com/HairyBlue)
+- **Related Story:** `/story/cleaner-bot-workflow` ([`../origin-story/story3.md`](../origin-story/story3.md))
+- **Status:** Active (Live on `/projects`)
+- **Detailed Doc:** [`./aorg.md`](./aorg.md)
+
+### Summary
+Reusable workflow and project templates extracted from real-world builds so new setups start clean instead of from scratch.
+
+### Engineering Breakdown
+- **Challenge:** Every new project repeated the same setup friction: folder conventions, role prompts, and handoff checklists.
+- **Solution:** Extracted proven patterns from ACON and client ops into lightweight, reusable templates.
+- **Impact:** Cut project onboarding setup time and kept agent workspaces tidy from day one.
+
+### Technology Stack
+- **Core:** Markdown, Agent SOPs, Workflow Templates
+
+---
+
+## 3. E-Bulletin Portal
 
 > **"Modernizing Provincial Governance"**  
 > *Official Provincial Government Information System*
@@ -87,7 +115,32 @@ Digitized public advisories and procurement notices, establishing a transparent,
 
 ---
 
-## 3. Camote Utils
+## 4. Davao del Sur Website
+
+> **"Accessible Public Information & Citizen Services"**  
+> *Row 2 · Right Panel (`DAVAO_DEL_SUR.WEB` · `[200 OK]`)*
+
+- **ID:** `davaodelsur`
+- **Year:** 2026
+- **Category:** Civic Web
+- **Repository:** [https://github.com/HairyBlue](https://github.com/HairyBlue)
+- **Status:** Live on `/projects`
+- **Detailed Doc:** [`./davao-del-sur.md`](./davao-del-sur.md)
+
+### Summary
+Official provincial web presence focused on accessible public information, citizen services, and reliable performance.
+
+### Engineering Breakdown
+- **Challenge:** Citizens needed a fast, clear web gateway to provincial announcements and office services.
+- **Solution:** Engineered a responsive, structured civic web platform built for clarity on low-bandwidth connections.
+- **Impact:** Improved public access to provincial updates and digital service directories.
+
+### Technology Stack
+- **Core:** Vue 3, Laravel, TypeScript, Docker
+
+---
+
+## 5. Camote Utils
 
 > **"TypeScript Engineering Primitives"**  
 > *Open-Source Lightweight Data Manipulation & Serialization Utilities*
@@ -120,7 +173,9 @@ Engineered high-performance utility functions for string manipulation and comple
 
 ---
 
-## 4. Mobile AR In Human Anatomy
+## Archive: Mobile AR In Human Anatomy
+
+> *Note: Archived case study — omitted from the live 6-panel `/projects` grid for sharper client focus.*
 
 > **"Spatial Computing for Education"**  
 > *Real-Time Computer Vision & Interactive 3D Anatomical Projections*
@@ -154,7 +209,7 @@ Bridged the gap between physical and digital spaces by architecting an adaptive 
 
 ---
 
-## 5. Activity Tracker
+## 6. Activity Tracker
 
 > **"Institutional Analytics Dashboard"**  
 > *Data Resilience Pipelines & Automated Participatory Metrics*
@@ -188,4 +243,4 @@ Streamlined institutional reporting by building a centralized analytics dashboar
 
 ---
 
-*Compiled from `/app/data/projectsData.ts` and `/app/components/ProjectsSection.vue` for the Hairyblue Broadsheet Documentation System.*
+*Compiled from `app/pages/projects.vue` and `app/data/projectsData.ts` for the Hairyblue Broadsheet Documentation System. Corresponds to `/projects` in the live application.*

@@ -1,77 +1,53 @@
 <template>
-  <div class="app-root">
-    <!-- Floating Header Navigation -->
+  <div class="hb-shell">
     <HeaderNav />
 
-    <!-- Massive Broadsheet Hero (Spanning Page, only on Home) -->
-    <HeroSection v-if="route.path === '/'" />
+    <main class="hb-main">
+      <NuxtPage />
+    </main>
 
-    <!-- 2-Column Main Layout -->
-    <div class="portfolio-container portfolio-layout">
-      <!-- Left Column: Sticky Profile Sidebar -->
-      <ProfileSidebar />
-
-      <!-- Right Column: Dynamic Nuxt Page Route -->
-      <main class="main-content">
-        <NuxtPage />
-        <FooterSection />
-      </main>
-    </div>
+    <FooterSection />
+    <PeekingBots />
+    <AgentChatModal />
   </div>
 </template>
 
 <script setup lang="ts">
-import { useRoute } from 'vue-router'
 import HeaderNav from '~/components/HeaderNav.vue'
-import HeroSection from '~/components/HeroSection.vue'
-import ProfileSidebar from '~/components/ProfileSidebar.vue'
 import FooterSection from '~/components/FooterSection.vue'
+import PeekingBots from '~/components/PeekingBots.vue'
+import AgentChatModal from '~/components/AgentChatModal.vue'
 
-const route = useRoute()
-
-// Schema.org Person, WebSite, and SiteNavigationElement (Google Sitelinks)
 useHead({
   script: [
     {
       type: 'application/ld+json',
-      children: JSON.stringify({
+      innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
         '@graph': [
           {
             '@type': 'Person',
             '@id': 'https://hairyblue.pages.dev/#person',
-            'name': 'Nicki Marty Pecision',
-            'alternateName': 'Hairyblue',
-            'jobTitle': 'Junior Software Engineer',
-            'url': 'https://hairyblue.pages.dev',
-            'sameAs': [
+            name: 'Nicki Marty Pecision',
+            alternateName: 'Hairyblue',
+            jobTitle: 'Tech VA, AI Workflow Assistant & Web Developer',
+            url: 'https://hairyblue.pages.dev',
+            sameAs: [
               'https://github.com/HairyBlue',
               'https://www.linkedin.com/in/nickimartypecision/'
             ],
-            'address': {
+            address: {
               '@type': 'PostalAddress',
-              'addressRegion': 'Mindanao',
-              'addressCountry': 'Philippines'
-            },
-            'knowsAbout': [
-              'Software Engineering',
-              'Vue.js',
-              'Nuxt.js',
-              'TypeScript',
-              'JavaScript',
-              'Laravel',
-              'Node.js',
-              'Docker',
-              'MySQL'
-            ]
+              addressRegion: 'Mindanao',
+              addressCountry: 'Philippines'
+            }
           },
           {
             '@type': 'WebSite',
             '@id': 'https://hairyblue.pages.dev/#website',
-            'url': 'https://hairyblue.pages.dev/',
-            'name': 'Nicki Marty Pecision Portfolio',
-            'alternateName': 'Hairyblue Developer Portfolio',
-            'publisher': {
+            url: 'https://hairyblue.pages.dev/',
+            name: 'HAIRYBLUE — Nicki Marty Pecision Portfolio',
+            publisher: {
               '@id': 'https://hairyblue.pages.dev/#person'
             }
           }

@@ -9,6 +9,24 @@
 
 The **Technical Classifieds & Skill Index** catalogs the languages, frameworks, runtime environments, storage engines, and DevOps tooling deployed across production applications, government web infrastructure, and agentic orchestration workflows.
 
+## Live 4-Column Technical Classifieds (`/story#classifieds`)
+
+The live application (`app/pages/story.vue`) presents a streamlined 4-column plain-text directory:
+
+| OPS & TECH VA | AI & AUTOMATION | WEB & FRONTEND | BACKEND & INFRA |
+|---|---|---|---|
+| Notion Workspaces & SOPs | ACON Control Plane | Vue 3 & Nuxt 4 | Laravel & PHP |
+| Inbox & Calendar Ops | AORG Templates | TypeScript & JavaScript | Node.js & REST APIs |
+| Async Client Reporting | Prompt Pipelines | Semantic HTML & Vanilla CSS | MySQL & PostgreSQL |
+| Documentation & Handoffs | OpenBot & Agent Workflows | Inertia.js & Filament | Docker & Bash Scripting |
+| Process Audits | WSL2 Linux Tooling | Responsive & A11y | Cloudflare Pages & CI/CD |
+
+*(Legacy tooling such as `jQuery` is omitted from the live 4-column directory and retained below for historical reference.)*
+
+---
+
+## Detailed Reference Index
+
 ```
 ┌────────────────────────────────────────────────────────────────────────────────────────┐
 │                              PRODUCTION SKILLS DIRECTORY                               │
@@ -46,7 +64,7 @@ The **Technical Classifieds & Skill Index** catalogs the languages, frameworks, 
 | **Nuxt (v3 & v4 nightly)** | `[NUXT]` | **Featured** | Server-Side Rendering (SSR), Static Site Generation (SSG), file-based routing, auto-imports, and Nitro engine tuning. |
 | **React.js** | `[REACT]` | Active | Component hierarchy design, hooks, state lifecycle patterns, and client-side rendering. |
 | **Tailwind CSS** | `[CSS]` | Active | Utility-first CSS engineering, responsive break-points, and administrative panel styling (Filament). |
-| **jQuery** | `[JQ]` | Legacy | Triage and maintenance of legacy institutional systems and third-party DOM widgets. |
+| **jQuery** | `[JQ]` | Legacy (omitted on `/story#classifieds`) | Triage and maintenance of legacy institutional systems and third-party DOM widgets. |
 
 ---
 
@@ -87,4 +105,4 @@ The **Technical Classifieds & Skill Index** catalogs the languages, frameworks, 
 
 ---
 
-*Part of the Hairyblue Portfolio Documentation System. Corresponds to `/skills` in the broadsheet application.*
+*Part of the Hairyblue Portfolio Documentation System. Corresponds to `/story#classifieds` in the broadsheet application (legacy `/skills` redirects here).*
