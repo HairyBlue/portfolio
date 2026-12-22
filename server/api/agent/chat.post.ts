@@ -1,10 +1,12 @@
 import { defineEventHandler, readBody, getHeader, getRequestIP, setResponseHeaders, createError } from 'h3'
 import {
   checkRateLimit,
+  checkServerGuardrail,
   detectSpecialistBot,
   getAgentEnvConfig,
   getSystemPrompt,
   LIMITS,
+  sanitizeHistoryTurn,
   type BotId
 } from '../../utils/agentConfig'
 import {
@@ -54,12 +56,42 @@ export default defineEventHandler(async (event) => {
     })
     .map((m) => ({
       role: m.role,
-      content: m.content.trim().slice(0, LIMITS.maxInputChars)
+      content: sanitizeHistoryTurn(m.content).slice(0, LIMITS.maxInputChars)
     }))
+    .filter((m) => m.content.length > 0)
 
-  const lastUser = [...sanitizedTurns].reverse().find((m) => m.role === 'user')
-  if (!lastUser) {
+  const lastUserIndex = sanitizedTurns.findLastIndex((m) => m.role === 'user')
+  if (lastUserIndex === -1) {
     throw createError({ statusCode: 400, statusMessage: 'At least one user message is required.' })
+  }
+  const lastUser = sanitizedTurns[lastUserIndex]!
+
+  // Strip offending prior user turns (and any immediately paired assistant turn) plus offending assistant turns
+  const filteredTurns: ChatTurn[] = []
+  let skipNextAssistant = false
+  for (let i = 0; i < sanitizedTurns.length; i++) {
+    const turn = sanitizedTurns[i]!
+    if (i === lastUserIndex) {
+      filteredTurns.push(turn)
+      break
+    }
+    if (turn.role === 'user') {
+      if (!checkServerGuardrail(turn.content).allowed) {
+        skipNextAssistant = true
+        continue
+      }
+      skipNextAssistant = false
+      filteredTurns.push(turn)
+    } else {
+      if (skipNextAssistant) {
+        skipNextAssistant = false
+        continue
+      }
+      if (!checkServerGuardrail(turn.content).allowed) {
+        continue
+      }
+      filteredTurns.push(turn)
+    }
   }
 
   const abortController = new AbortController()
@@ -75,8 +107,14 @@ export default defineEventHandler(async (event) => {
   })
 
   try {
+    // Layer 1: Jev front-door guardrail (default enabled; falls back to Layer 2 + 3 if disabled/unreachable)
     const jev = await runJevGate(config, lastUser.content, requestedBot, abortController.signal)
-    const routedBot: BotId = detectSpecialistBot(lastUser.content, requestedBot)
+    // Layer 2: Deterministic server-side pre-LLM guardrail (ALWAYS active)
+    const serverGuard = jev.allowed ? checkServerGuardrail(lastUser.content) : { allowed: true }
+    const routedBot: BotId =
+      jev.routedBot !== requestedBot
+        ? jev.routedBot
+        : detectSpecialistBot(lastUser.content, requestedBot)
 
     setResponseHeaders(event, {
       'Content-Type': 'text/event-stream; charset=utf-8',
@@ -85,10 +123,13 @@ export default defineEventHandler(async (event) => {
       'X-Routed-Bot': routedBot
     })
 
-    if (!jev.allowed) {
+    if (!jev.allowed || !serverGuard.allowed) {
+      const refusal =
+        (!jev.allowed ? jev.reason : serverGuard.reason) ||
+        'I can only answer questions about Nicki’s portfolio and services.'
       return new ReadableStream({
         start(controller) {
-          controller.enqueue(sseChunk(jev.reason || 'I can only answer questions about Nicki’s portfolio and services.'))
+          controller.enqueue(sseChunk(refusal))
           controller.close()
         }
       })
@@ -98,7 +139,7 @@ export default defineEventHandler(async (event) => {
     const upstream = await streamChatWithFailover(
       config,
       systemPrompt,
-      sanitizedTurns,
+      filteredTurns,
       abortController.signal
     )
 
