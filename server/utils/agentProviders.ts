@@ -199,16 +199,22 @@ export async function streamChatWithFailover(
 
   for (const candidate of candidates) {
     try {
+      const isOpenRouter = candidate.label.includes(':openrouter:')
+      const bodyPayload: Record<string, unknown> = {
+        model: candidate.model,
+        messages,
+        max_tokens: isOpenRouter ? Math.max(LIMITS.maxOutputTokens, 1024) : LIMITS.maxOutputTokens,
+        temperature: 0.4,
+        stream: true
+      }
+      if (isOpenRouter) {
+        bodyPayload.reasoning = { effort: 'none' }
+      }
+
       const res = await fetch(candidate.url, {
         method: 'POST',
         headers: candidate.headers,
-        body: JSON.stringify({
-          model: candidate.model,
-          messages,
-          max_tokens: LIMITS.maxOutputTokens,
-          temperature: 0.4,
-          stream: true
-        }),
+        body: JSON.stringify(bodyPayload),
         signal
       })
 
